@@ -7,7 +7,10 @@ const tracks=[
 {title:"Gwagwalada Vibes Mix",type:"Party mix",url:"https://audiomack.com/hommydjrilwanksy1/song/hommy-dj-rilwanksy-gwagalada-vibes-mix-real-08144568111?share-user-id=51819409",tone:""}
 ];
 const musicGrid=document.querySelector("#music-grid");
-function renderTracks(items=tracks){musicGrid.innerHTML=items.map((t,i)=>'<article class="track reveal"><div class="cover '+(t.tone||"")+'"><span>RLS</span></div><div class="track-info"><small>'+escapeHtml(t.type||"Mix")+'</small><h3>'+escapeHtml(t.title)+'</h3><p>Hommy DJ Rilwanksy</p></div><button class="play" aria-label="Listen to '+escapeHtml(t.title)+'" onclick="window.open(\''+encodeURI(t.url)+'\',\'_blank\')">▶</button></article>').join("");observe();}
+function renderTracks(items=tracks){
+ const sorted=[...items].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
+ musicGrid.innerHTML=sorted.map(t=>'<article class="track reveal"><div class="cover '+(t.tone||"")+'">'+(t.artwork_url?'<img loading="lazy" src="'+escapeHtml(t.artwork_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span>RLS</span>')+'</div><div class="track-info"><small>'+(t.featured?'★ FEATURED · ':'')+escapeHtml(t.category||t.type||"Mix")+'</small><h3>'+escapeHtml(t.title)+'</h3><p>'+escapeHtml(t.artist||"Hommy DJ Rilwanksy")+'</p></div><button class="play" aria-label="Listen to '+escapeHtml(t.title)+'" onclick="window.open(\''+encodeURI(t.url)+'\',\'_blank\')">▶</button></article>').join("");observe();
+}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll(".reveal:not(.visible)").forEach(el=>io.observe(el))}
 renderTracks();observe();document.querySelector("#year").textContent=new Date().getFullYear();
