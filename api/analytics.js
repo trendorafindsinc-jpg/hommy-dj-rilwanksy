@@ -1,0 +1,2 @@
+import {schema,db,body,json,requireAdmin} from "./_lib.js";
+export default async function handler(req,res){try{await schema();const user=await requireAdmin(req,res);if(!user)return;const s=db();const [b,c,u]=await Promise.all([s`SELECT COUNT(*)::int AS n FROM booking_enquiries`,s`SELECT COUNT(*)::int AS n FROM content_items`,s`SELECT COUNT(*)::int AS n FROM admin_users`]);return json(res,200,{bookings:b[0].n,content:c[0].n,users:u[0].n});}catch(e){console.error(e);return json(res,500,{error:"Analytics unavailable"});}}
