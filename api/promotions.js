@@ -15,6 +15,7 @@ export default async function handler(req,res){
    const rows=await s`INSERT INTO ad_campaigns(artist_name,contact_name,email,phone,song_title,streaming_url,artwork_url,campaign_type,budget_ngn,duration_days) VALUES(${String(b.artist_name).trim()},${String(b.contact_name).trim()},${String(b.email).trim().toLowerCase()},${String(b.phone).trim()},${String(b.song_title).trim()},${u.toString()},${b.artwork_url||""},${b.campaign_type||"featured"},${budget},${days}) RETURNING id`;
    return json(res,201,{ok:true,id:rows[0].id,message:"Your promotion request has been received. RLS Nation will contact you to confirm the package and price before payment."});
   }
+  if(req.method==="GET"&&String(req.query.admin||"")!=="1"){const items=await s`SELECT id,artist_name,song_title,streaming_url,artwork_url,campaign_type,ends_at FROM ad_campaigns WHERE status='active' AND payment_status='paid' AND (starts_at IS NULL OR starts_at<=CURRENT_DATE) AND (ends_at IS NULL OR ends_at>=CURRENT_DATE) ORDER BY created_at DESC`;return json(res,200,{items});}
   const user=await requireAdmin(req,res);if(!user)return;
   if(req.method==="GET"){
    const items=await s`SELECT id,artist_name,contact_name,email,phone,song_title,streaming_url,artwork_url,campaign_type,budget_ngn,duration_days,status,payment_status,starts_at,ends_at,created_at FROM ad_campaigns ORDER BY created_at DESC`;
