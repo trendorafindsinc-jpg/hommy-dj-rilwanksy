@@ -11,6 +11,7 @@ export function db(){
 export async function schema(){
   const s=db();
   await s.unsafe("CREATE TABLE IF NOT EXISTS admin_users(id BIGSERIAL PRIMARY KEY,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),password_changed_at TIMESTAMPTZ,last_login_at TIMESTAMPTZ,is_active BOOLEAN NOT NULL DEFAULT TRUE)");
+  await s.unsafe("CREATE UNIQUE INDEX IF NOT EXISTS admin_users_single_owner_idx ON admin_users ((TRUE))");
   await s.unsafe("CREATE TABLE IF NOT EXISTS admin_sessions(id BIGSERIAL PRIMARY KEY,admin_user_id BIGINT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,token_hash CHAR(64) NOT NULL UNIQUE,expires_at TIMESTAMPTZ NOT NULL,revoked_at TIMESTAMPTZ,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),last_seen_at TIMESTAMPTZ)");
   await s.unsafe("CREATE INDEX IF NOT EXISTS admin_sessions_active_lookup_idx ON admin_sessions(token_hash,expires_at) WHERE revoked_at IS NULL");
   await s.unsafe("CREATE TABLE IF NOT EXISTS auth_login_attempts(id BIGSERIAL PRIMARY KEY,email TEXT NOT NULL,ip_address INET,succeeded BOOLEAN NOT NULL DEFAULT FALSE,attempted_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
