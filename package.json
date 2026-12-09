@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "check": "node --check api/_lib.js && node --check api/auth.js && node --check api/content.js && node --check api/bookings.js && node --check api/promotions.js && node --check api/analytics.js && node --check api/health.js && node --check scripts/create-password-reset-token.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
     "bcryptjs": "^3.0.2",
-    "jose": "^6.1.0",
     "postgres": "^3.4.7"
   },
   "devDependencies": {

@@ -7,6 +7,10 @@
     {
       "source": "/admin/setup",
       "destination": "/index.html"
+    },
+    {
+      "source": "/admin/reset",
+      "destination": "/index.html"
     }
   ],
   "headers": [
