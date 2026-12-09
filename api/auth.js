@@ -60,7 +60,7 @@ export default async function handler(req,res){
         const rows=await tx`SELECT id,admin_user_id FROM password_reset_tokens WHERE token_hash=${tokenDigest(token)} AND used_at IS NULL AND expires_at>NOW() FOR UPDATE`;
         if(!rows.length)return false;
         const reset=rows[0];
-        await tx`UPDATE admin_users SET password_hash=${await hashPassword(password)},password_changed_at=NOW(),updated_at=NOW() WHERE id=${reset.admin_user_id} AND is_active=TRUE`;
+        const updated=await tx`UPDATE admin_users SET password_hash=${await hashPassword(password)},password_changed_at=NOW(),updated_at=NOW() WHERE id=${reset.admin_user_id} AND is_active=TRUE RETURNING id`;\n        if(!updated.length)return false;
         await tx`UPDATE admin_sessions SET revoked_at=NOW() WHERE admin_user_id=${reset.admin_user_id} AND revoked_at IS NULL`;
         await tx`UPDATE password_reset_tokens SET used_at=NOW() WHERE id=${reset.id}`;
         return true;
