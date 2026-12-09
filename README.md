@@ -42,7 +42,7 @@ Set the required environment variables locally before using the admin APIs.
 - Sessions are random opaque tokens; only SHA-256 token hashes are stored in Neon.
 - Sessions expire after seven days and are revoked on sign-out.
 - Login failures are throttled by account email.
-- Password changes are not yet exposed in the dashboard. Use a controlled, secure support procedure; never ask the owner to send a plaintext password.
+- For password changes, the owner can message Lucia Care on WhatsApp: [Message Lucia Care](https://wa.me/2348083904910?text=Hello%20Lucia%20Care%2C%20I%20need%20assistance%20changing%20the%20password%20for%20my%20RLS%20Nation%20owner%20account.). Lucia Care must use a secure password-update procedure, never request or accept the current/new password in chat, store only a bcrypt hash, and revoke all active sessions after the change.
 - Versioned SQL migrations are being introduced. Do not apply production migrations without a verified backup and explicit approval.
 
 ## Notes
