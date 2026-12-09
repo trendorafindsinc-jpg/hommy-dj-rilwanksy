@@ -6,7 +6,7 @@
 - Lucia is the technical service provider and maintains GitHub, Vercel, and Neon infrastructure separately.
 - The owner controls music, releases, events, gallery, bookings, and artist promotion campaigns.
 - No public self-registration. Initial owner access is provisioned through a one-time setup process.
-- Lucia-assisted password changes must never require the owner to disclose a plaintext password. Use a secure, time-limited reset/update procedure, store only a bcrypt hash, and revoke all existing sessions.
+- Password-change support is provided through [Lucia Care on WhatsApp](https://wa.me/2348083904910?text=Hello%20Lucia%20Care%2C%20I%20need%20assistance%20changing%20the%20password%20for%20my%20RLS%20Nation%20owner%20account.). Lucia Care must never request the current or new password in chat. Use a secure assisted update, store only a bcrypt hash, and revoke all existing sessions.
 - Business records remain RLS Nation data.
 
 ## Planned database shape
@@ -33,7 +33,7 @@ The migration is a reviewed SQL artifact only. It is not executed automatically 
 - [x] Email-based login throttling and generic credential errors.
 - [x] Public visibility filtering for music, events, and gallery.
 - [x] Dashboard copy updated to remove DJ/Lucia role distinctions.
-- [ ] Lucia-assisted password reset/change procedure, including revocation of all sessions.
+- [x] Password-change support link to Lucia Care WhatsApp (0808 390 4910) added to the owner sign-in screen and README. The secure assisted update procedure must still be implemented before production use.
 - [ ] Move remaining runtime schema DDL into versioned migrations.
 - [ ] Test on a non-production database before production migration.
 
