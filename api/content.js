@@ -11,7 +11,8 @@ export default async function handler(req,res){
    let items;
    if(kind==="music"&&user)items=await s`SELECT id,kind,title,detail,url,description,event_date AS date,artist,category,artwork_url,platform,featured,published FROM content_items WHERE kind=${kind} ORDER BY featured DESC,created_at DESC`;
    else if(kind==="music")items=await s`SELECT id,kind,title,detail,url,description,event_date AS date,artist,category,artwork_url,platform,featured,published FROM content_items WHERE kind=${kind} AND published=TRUE ORDER BY featured DESC,created_at DESC`;
-   else items=await s`SELECT id,kind,title,detail,url,description,event_date AS date FROM content_items WHERE kind=${kind} ORDER BY created_at DESC`;
+   else if(user)items=await s`SELECT id,kind,title,detail,url,description,event_date AS date,published FROM content_items WHERE kind=${kind} ORDER BY created_at DESC`;
+   else items=await s`SELECT id,kind,title,detail,url,description,event_date AS date FROM content_items WHERE kind=${kind} AND published=TRUE ORDER BY created_at DESC`;
    return json(res,200,{items});
   }
   const user=await requireAdmin(req,res);if(!user)return;
