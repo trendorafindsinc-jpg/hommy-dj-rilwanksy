@@ -26,14 +26,16 @@ The administrator model becomes one owner row in `admin_users`, with no role col
 
 The migration is a reviewed SQL artifact only. It is not executed automatically by Vercel API requests.
 
-## Remaining implementation work
-- Replace runtime schema DDL with versioned migrations.
-- Replace the two-account setup form/API with one-owner setup.
-- Use opaque, hashed, database-backed sessions and revoke them on logout/password change.
-- Add login throttling and generic authentication errors.
-- Enforce publication visibility consistently for music, events, and gallery.
-- Update dashboard copy and remove role/account-count references.
-- Test on a non-production database before production migration.
+## Implementation status
+- [x] One-owner setup API and dashboard form; no public registration.
+- [x] Opaque random sessions with SHA-256 hashes stored in Neon.
+- [x] Session revocation on sign-out.
+- [x] Email-based login throttling and generic credential errors.
+- [x] Public visibility filtering for music, events, and gallery.
+- [x] Dashboard copy updated to remove DJ/Lucia role distinctions.
+- [ ] Lucia-assisted password reset/change procedure, including revocation of all sessions.
+- [ ] Move remaining runtime schema DDL into versioned migrations.
+- [ ] Test on a non-production database before production migration.
 
 ## Operational boundary
 No Neon database has been changed and no deployment has been triggered by this work. The SQL migration must not be applied until the owner approves the backup and maintenance step.
